@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173C44">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>בינגו FIT – רוצה לדבר לפני?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #082838;
+      --navy-2: #0F292F;
+      --theme: #173C44;
+      --green: #A9D268;
+      --coral: #F36E5B;
+      --white: #FFFFFF;
+      --muted: rgba(255,255,255,.72);
+      --card: rgba(255,255,255,.06);
+      --line: rgba(169,210,104,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Heebo, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(1200px 600px at 100% -10%, #103848 0%, var(--navy) 45%, #061820 100%);
+      color: var(--white);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .wrap {
+      width: min(32rem, 100%);
+      margin: 0 auto;
+      padding: 1.5rem 1.15rem 2.5rem;
+    }
+    header { text-align: center; margin-bottom: 1.4rem; }
+    .logo {
+      width: 112px; height: auto;
+      display: block; margin: 0 auto .85rem;
+    }
+    .tag {
+      color: var(--green);
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .02em;
+      margin: 0 0 .55rem;
+    }
+    h1 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+      font-weight: 800;
+      margin: 0 0 .4rem;
+    }
+    .sub { color: var(--muted); margin: 0; font-size: .98rem; line-height: 1.5; }
+    .hello { color: var(--green); font-weight: 700; }
+    form, .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.1rem 1rem 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+    .field { margin: 0 0 1rem; }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: .95rem;
+      margin: 0 0 .4rem;
+    }
+    .qnum { color: var(--green); margin-left: .25rem; }
+    textarea {
+      width: 100%;
+      min-height: 5.2rem;
+      resize: vertical;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.25);
+      color: var(--white);
+      border-radius: 12px;
+      padding: .75rem .8rem;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    textarea:focus {
+      outline: 2px solid var(--green);
+      outline-offset: 1px;
+      border-color: var(--green);
+    }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    button[type="submit"] {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--navy);
+      font: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: .85rem 1rem;
+      cursor: pointer;
+      margin-top: .25rem;
+    }
+    button[type="submit"]:disabled { opacity: .6; cursor: wait; }
+    .err, .hint { font-size: .9rem; margin: .6rem 0 0; }
+    .err { color: var(--coral); }
+    .hint { color: var(--muted); }
+    .ok h1 { color: var(--green); }
+    .ok p { color: var(--muted); line-height: 1.55; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="logo_no_fit.png" alt="בינגו FIT" id="logo">
+      <p class="tag">הכל מתחיל בגישה לאוכל</p>
+      <h1>רוצה לדבר לפני?</h1>
+      <p class="sub">שלוש שאלות קצרות, כדי שנוכל לחזור אליך מדויק.</p>
+      <p class="sub hello" id="hello" hidden></p>
+    </header>
+
+    <form id="form" novalidate>
+      <input type="hidden" name="p" id="p">
+      <input type="hidden" name="n" id="n">
+      <input type="hidden" name="s" id="s">
+      <div class="hp" aria-hidden="true">
+        <label>אתר <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="field" id="manualBox" hidden>
+        <label for="phoneInput">מספר וואטסאפ</label>
+        <input id="phoneInput" name="phoneInput" type="tel" inputmode="tel" dir="ltr" maxlength="20" style="width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;border-radius:12px;padding:.75rem .8rem;font:inherit;">
+        <label for="nameInput" style="margin-top:.7rem">שם</label>
+        <input id="nameInput" name="nameInput" type="text" maxlength="80" style="width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;border-radius:12px;padding:.75rem .8rem;font:inherit;">
+      </div>
+
+      <div class="field">
+        <label for="q1"><span class="qnum">1.</span> מה הדבר העיקרי שהיית רוצה לברר בשיחה?</label>
+        <textarea id="q1" name="q1" required maxlength="2000"></textarea>
+      </div>
+      <div class="field">
+        <label for="q2"><span class="qnum">2.</span> מה המטרה שלך כיום (כמה צריך לרדת במשקל)?</label>
+        <textarea id="q2" name="q2" required maxlength="2000"></textarea>
+      </div>
+      <div class="field">
+        <label for="q3"><span class="qnum">3.</span> מה עשית בשביל לשנות את המצב מאז שדיברנו?</label>
+        <textarea id="q3" name="q3" required maxlength="2000"></textarea>
+      </div>
+      <button type="submit" id="btn">שליחה</button>
+      <p class="err" id="err" hidden></p>
+      <p class="hint">התשובות נשמרות אצלנו כהערה על הכרטיס שלך. לא נשלח אותן הלאה.</p>
+    </form>
+
+    <section class="panel ok" id="thanks" hidden>
+      <h1>התקבל, תודה</h1>
+      <p>קיבלנו את התשובות. נחזור אליך כאן בוואטסאפ.</p>
+    </section>
+
+    <footer>בינגו FIT</footer>
+  </div>
+  <script>
+    (function () {
+      var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwR0wtfHJiJAv1ebdwCZfwCWAsqynLfv3DfPPlEuIPQlL7laMguQi3ZQ0SFLYCnhOcS/exec';
+      var FAIL = 'משהו לא עבד. אפשר לנסות שוב או לכתוב לנו בוואטסאפ.';
+      var p = '', n = '', s = '';
+      var sp = new URLSearchParams(location.search);
+      p = sp.get('p') || '';
+      n = sp.get('n') || '';
+      s = sp.get('s') || '';
+      document.getElementById('p').value = p;
+      document.getElementById('n').value = n;
+      document.getElementById('s').value = s;
+      document.getElementById('manualBox').hidden = !!p;
+      document.getElementById('phoneInput').required = !p;
+      if (n) {
+        var h = document.getElementById('hello');
+        h.hidden = false;
+        h.textContent = 'היי ' + n + ',';
+      }
+      var form = document.getElementById('form');
+      var btn = document.getElementById('btn');
+      var err = document.getElementById('err');
+      function fail(msg) {
+        err.hidden = false;
+        err.textContent = msg || FAIL;
+        btn.disabled = false;
+        btn.textContent = 'שליחה';
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        err.hidden = true;
+        var phone = p || document.getElementById('phoneInput').value.trim();
+        var q1 = document.getElementById('q1').value.trim();
+        var q2 = document.getElementById('q2').value.trim();
+        var q3 = document.getElementById('q3').value.trim();
+        if (!phone) { fail('אפשר למלא מספר וואטסאפ ואז לשלוח.'); return; }
+        if (!q1 || !q2 || !q3) { fail('אפשר למלא את שלוש השאלות ואז לשלוח.'); return; }
+        btn.disabled = true;
+        btn.textContent = 'שולח…';
+        var body = new URLSearchParams({
+          p: phone,
+          n: n || document.getElementById('nameInput').value.trim(),
+          s: s,
+          q1: q1, q2: q2, q3: q3,
+          website: form.website.value,
+          format: 'json'
+        });
+        fetch(APPS_SCRIPT_URL, { method: 'POST', body: body, redirect: 'follow', credentials: 'omit' })
+          .then(function (r) { return r.text(); })
+          .then(function (t) {
+            var res = null;
+            try { res = JSON.parse(t); } catch (x) {}
+            if (res && res.ok) {
+              form.hidden = true;
+              document.getElementById('thanks').hidden = false;
+              window.scrollTo(0, 0);
+            } else {
+              fail(res && res.error);
+            }
+          })
+          .catch(function () { fail(); });
+      });
+    })();
+  </script>
+</body>
+</html>
