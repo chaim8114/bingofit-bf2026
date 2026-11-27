@@ -116,6 +116,31 @@
       font-size: .8rem;
       margin-top: 1.25rem;
     }
+    .offer {
+      background: linear-gradient(160deg, var(--theme) 0%, var(--navy-2) 100%);
+      border: 1px solid var(--green);
+      border-radius: 18px;
+      padding: 1rem 1rem 1.05rem;
+      margin: 0 0 1.1rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--coral);
+      color: var(--white);
+      font-weight: 800;
+      font-size: .85rem;
+      border-radius: 999px;
+      padding: .25rem .8rem;
+      margin: 0 0 .55rem;
+    }
+    .offer .pct { color: var(--green); font-weight: 800; font-size: 1.6rem; line-height: 1.2; margin: 0 0 .3rem; }
+    .offer .price { margin: 0 0 .5rem; font-size: 1rem; line-height: 1.5; }
+    .offer .price b { color: var(--green); font-size: 1.15rem; }
+    .offer .price s { color: var(--muted); }
+    .offer .bonus { margin: 0 0 .5rem; font-size: .93rem; line-height: 1.5; }
+    .offer .bonus b { color: var(--coral); }
+    .offer .deadline { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -127,6 +152,14 @@
       <p class="sub">שלוש שאלות קצרות, כדי שנוכל לחזור אליך מדויק.</p>
       <p class="sub hello" id="hello" hidden></p>
     </header>
+
+    <section class="offer" aria-label="הטבת בלאק פריידי">
+      <span class="badge">בלאק פריידי</span>
+      <p class="pct">22% הנחה</p>
+      <p class="price">ליווי של 8 חודשים ב-<b>545 ₪ לחודש</b> במקום <s>700 ₪</s></p>
+      <p class="bonus"><b>לחמשת הראשונים בונוס:</b> פגישה אישית עם חיים אחרי החודש הראשון</p>
+      <p class="deadline">ההטבה מוגבלת בזמן ונסגרת ביום שני 30.11 בשעה 23:59</p>
+    </section>
 
     <form id="form" novalidate>
       <input type="hidden" name="p" id="p">
@@ -157,7 +190,6 @@
       </div>
       <button type="submit" id="btn">שליחה</button>
       <p class="err" id="err" hidden></p>
-      <p class="hint">התשובות נשמרות אצלנו כהערה על הכרטיס שלך. לא נשלח אותן הלאה.</p>
     </form>
 
     <section class="panel ok" id="thanks" hidden>
