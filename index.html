@@ -55,7 +55,8 @@
       margin: 0 0 .4rem;
     }
     .sub { color: var(--muted); margin: 0; font-size: .98rem; line-height: 1.5; }
-    .hello { color: var(--green); font-weight: 700; }
+    .hello { color: var(--green); font-weight: 700; margin-bottom: .2rem; }
+    .prio { color: var(--green); font-size: .9rem; font-weight: 500; text-align: center; margin: .1rem 0 .6rem; }
     form, .panel {
       background: var(--card);
       border: 1px solid var(--line);
@@ -184,8 +185,8 @@
         <p class="bonus">🎁 <b>לחמשת הראשונים בונוס:</b> פגישה אישית עם חיים אחרי החודש הראשון</p>
         <p class="deadline">ההטבה מוגבלת בזמן ונסגרת ביום שני 30.11 בשעה 23:59</p>
       </section>
-      <p class="sub">שלוש שאלות קצרות, כדי שנוכל לחזור אליך מדויק.</p>
       <p class="sub hello" id="hello" hidden></p>
+      <p class="sub">שלוש שאלות קצרות, כדי שנוכל לחזור אליך מדויק.</p>
     </header>
 
 
@@ -198,7 +199,7 @@
       </div>
 
       <div class="field" id="manualBox" hidden>
-        <label for="phoneInput">מספר וואטסאפ</label>
+        <label for="phoneInput">מספר טלפון</label>
         <input id="phoneInput" name="phoneInput" type="tel" inputmode="tel" dir="ltr" maxlength="20" style="width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;border-radius:12px;padding:.75rem .8rem;font:inherit;">
         <label for="nameInput" style="margin-top:.7rem">שם</label>
         <input id="nameInput" name="nameInput" type="text" maxlength="80" style="width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:#fff;border-radius:12px;padding:.75rem .8rem;font:inherit;">
@@ -216,13 +217,14 @@
         <label for="q3"><span class="qnum">3.</span> מה עשית בשביל לשנות את המצב מאז שדיברנו?</label>
         <textarea id="q3" name="q3" required maxlength="2000"></textarea>
       </div>
+      <p class="prio">אנחנו מתעדפים קודם את מי שמפרט</p>
       <button type="submit" id="btn">שליחה</button>
       <p class="err" id="err" hidden></p>
     </form>
 
     <section class="panel ok" id="thanks" hidden>
       <h1>התקבל, תודה</h1>
-      <p>קיבלנו את התשובות. נחזור אליך כאן בוואטסאפ.</p>
+      <p>קיבלנו את התשובות שלך ונחזור אליך בהקדם</p>
     </section>
 
     <footer>בינגו פיט</footer>
@@ -230,7 +232,7 @@
   <script>
     (function () {
       var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwR0wtfHJiJAv1ebdwCZfwCWAsqynLfv3DfPPlEuIPQlL7laMguQi3ZQ0SFLYCnhOcS/exec';
-      var FAIL = 'משהו לא עבד. אפשר לנסות שוב או לכתוב לנו בוואטסאפ.';
+      var FAIL = 'משהו לא עבד. אפשר לנסות שוב בעוד רגע.';
       var p = '', n = '', s = '';
       var sp = new URLSearchParams(location.search);
       p = sp.get('p') || '';
@@ -262,7 +264,7 @@
         var q1 = document.getElementById('q1').value.trim();
         var q2 = document.getElementById('q2').value.trim();
         var q3 = document.getElementById('q3').value.trim();
-        if (!phone) { fail('אפשר למלא מספר וואטסאפ ואז לשלוח.'); return; }
+        if (!phone) { fail('אפשר למלא מספר טלפון ואז לשלוח.'); return; }
         if (!q1 || !q2 || !q3) { fail('אפשר למלא את שלוש השאלות ואז לשלוח.'); return; }
         btn.disabled = true;
         btn.textContent = 'שולח…';
